@@ -30,7 +30,7 @@ export function InicioEstudiante() {
 
       <main className="mx-auto max-w-2xl px-4 py-20 text-center sm:py-28">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Hola, {usuario?.nombre ?? 'estudiante'} 👋
+          Hola, {usuario?.nombre ?? 'estudiante'}
         </h1>
         <p className="mt-4 text-lg text-tinta-2 dark:text-tinta-2-osc">
           Este es tu panel. Aquí verás tus cursos y tu progreso.

@@ -68,7 +68,7 @@ export function InicioPublico() {
             </Link>
             <Link
               to="/login"
-              className="border-2 border-tinta bg-superficie px-5 py-3 font-bold text-tinta transition-colors hover:bg-lienzo dark:border-borde-osc dark:bg-superficie-osc dark:text-tinta-osc"
+              className="border-2 border-tinta bg-superficie px-5 py-3 font-bold text-tinta transition-colors hover:bg-lienzo dark:border-borde-osc dark:bg-superficie-osc dark:text-tinta-osc dark:hover:text-black"
             >
               Ya tengo cuenta
             </Link>

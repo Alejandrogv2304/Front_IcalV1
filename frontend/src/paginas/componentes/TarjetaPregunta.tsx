@@ -85,7 +85,7 @@ export function TarjetaPregunta() {
         {elegida === null
           ? 'Toca una opción y comprueba tu respuesta.'
           : elegida === CORRECTA
-            ? '¡Correcto! Así se practica. 🐾'
+            ? '¡Correcto! Así se practica.'
             : 'Casi. La respuesta era la C. Sigue practicando.'}
       </p>
     </div>

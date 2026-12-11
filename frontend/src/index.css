@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/* Modo oscuro controlado por un atributo en <html> (no por el sistema),
+   para poder alternarlo con un botón. Lo pone TemaProvider. */
+@custom-variant dark (&:where([data-tema='oscuro'], [data-tema='oscuro'] *));
+
+/* ===========================================================
+   Paleta Argus como tokens de Tailwind.
+   Generan utilidades: bg-marca, text-tinta, border-borde, etc.
+   =========================================================== */
+@theme {
+  /* Marca */
+  --color-marca: #0f766e;
+  --color-marca-fuerte: #134e4a;
+  --color-marca-suave: #ccfbf1;
+
+  /* Claro */
+  --color-lienzo: #f5f7f6;
+  --color-superficie: #ffffff;
+  --color-tinta: #1f2937;
+  --color-tinta-2: #5a6775;
+  --color-borde: #e3e8e6;
+
+  /* Oscuro (sufijo -osc) */
+  --color-lienzo-osc: #1f2937;
+  --color-superficie-osc: #26323f;
+  --color-tinta-osc: #f5f7f6;
+  --color-tinta-2-osc: #9aa6b2;
+  --color-borde-osc: #35414e;
+
+  --radius-marca: 14px;
+
+  /* Acento energético (amarillo lápiz/ICFES) — el único pop de color. */
+  --color-acento: #facc15;
+  --color-acento-fuerte: #ca8a04;
+
+  /* Tipografía San Francisco (fuente del sistema de Apple; sin web fonts). */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Entrada orquestada del hero (una sola secuencia al cargar) ---- */
+@keyframes argus-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.entrada {
+  opacity: 0;
+  animation: argus-entrada 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Esquina superior derecha recortada: pestaña de cuaderno/carpeta. */
+.pestana {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .entrada {
+    opacity: 1;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+html[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+}
